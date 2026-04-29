@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:5047
+
+### Health Check
+GET {{baseUrl}}/
+
+###
+
+### GET all products
+GET {{baseUrl}}/api/products
+
+###
+
+### GET product by ID
+GET {{baseUrl}}/api/products/1
+
+###
+
+### GET product - 404 example
+GET {{baseUrl}}/api/products/999
+
+###
+
+### POST - Create a new product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "USB-C Hub",
+  "description": "7-in-1 USB-C hub",
+  "price": 49.99,
+  "stock": 200
+}
+
+###
+
+### PUT - Update a product (partial fields allowed)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": 1199.99,
+  "stock": 8
+}
+
+###
+
+### DELETE - Delete a product
+DELETE {{baseUrl}}/api/products/2
